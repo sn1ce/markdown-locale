@@ -1,0 +1,337 @@
+.browser {
+  padding: 2rem 0;
+}
+
+.breadcrumb {
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.back-arrow {
+  font-size: 1.2em;
+  margin-right: 0.25rem;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+  color: var(--fg-secondary);
+  position: relative;
+  z-index: 2;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  margin-top: 1rem;
+}
+
+/* Two-column layout */
+.browser-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.folders-panel,
+.files-panel {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  min-height: 400px;
+}
+
+.panel-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--fg-primary);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border);
+}
+
+/* Folders */
+.folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.folder-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.05s ease;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.folder-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    var(--accent) 0%,
+    var(--accent-hover) 50%,
+    var(--accent) 100%
+  );
+  background-size: 200% 200%;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.folder-item:hover::before {
+  opacity: 0.8;
+  animation: holo-gradient-shift 3s ease infinite;
+}
+
+@keyframes holo-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.folder-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 50%);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  mix-blend-mode: overlay;
+}
+
+.folder-item:hover::after {
+  opacity: 1;
+}
+
+.folder-item:hover {
+  border-color: var(--accent);
+  box-shadow: 
+    0 8px 20px rgba(var(--accent-rgb), 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.folder-item.selected {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+.folder-item.selected::before {
+  opacity: 0.3;
+}
+
+.folder-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.folder-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--fg-primary);
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.folder-item:hover .folder-name {
+  color: white;
+}
+
+.selected-indicator {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.folder-item:hover .selected-indicator {
+  color: white;
+}
+
+/* Files */
+.file-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--fg-primary);
+  transition: all 0.05s ease;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.file-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    var(--accent) 0%,
+    var(--accent-hover) 50%,
+    var(--accent) 100%
+  );
+  background-size: 200% 200%;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.file-item:hover::before {
+  opacity: 0.8;
+  animation: holo-gradient-shift 3s ease infinite;
+}
+
+.file-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 50%);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  mix-blend-mode: overlay;
+}
+
+.file-item:hover::after {
+  opacity: 1;
+}
+
+.file-item:hover {
+  border-color: var(--accent);
+  box-shadow: 
+    0 8px 20px rgba(var(--accent-rgb), 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.file-icon {
+  font-size: 1.125rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.file-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.file-item:hover .file-name {
+  color: white;
+}
+
+.file-badge {
+  padding: 0.125rem 0.375rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.file-item:hover .file-badge {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Empty states */
+.empty-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: var(--fg-secondary);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.5;
+}
+
+.empty-panel p {
+  font-size: 0.9375rem;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .browser-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .folders-panel {
+    min-height: auto;
+  }
+}

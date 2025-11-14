@@ -1,0 +1,13 @@
+services:
+  mdviewer:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - MARKDOWN_DIR=/app/markdown
+    volumes:
+      - /Users/kevin.schuette/Documents/2_private/1_claude/markdown:/app/markdown
+      - ./server.js:/app/server.js
+    restart: unless-stopped
